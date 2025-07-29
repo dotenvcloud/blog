@@ -1,0 +1,16 @@
+{
+  "authors": [
+    {
+      "id": "john-doe",
+      "name": "John Doe",
+      "email": "john@dotenv.cloud",
+      "bio": "Founder and CEO of DotEnv Platform",
+      "avatar": "/images/authors/john-doe.jpg",
+      "social": {
+        "twitter": "https://twitter.com/johndoe",
+        "github": "https://github.com/johndoe",
+        "linkedin": "https://linkedin.com/in/johndoe"
+      }
+    }
+  ]
+}

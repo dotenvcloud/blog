@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+
+# Image processing
+*.tmp.*
+.image-cache/
+
+# Local environment
+.env
+.env.local
+
+# Logs
+*.log
