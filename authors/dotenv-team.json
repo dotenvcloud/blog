@@ -1,0 +1,14 @@
+{
+  "id": "dotenv-team",
+  "name": "DotEnv Team",
+  "email": "team@dotenv.cloud",
+  "bio": "The team behind DotEnv, passionate about making environment variable management secure and simple. We're dedicated to helping developers protect their secrets and streamline their workflows.",
+  "avatar": "/images/authors/dotenv-team.png",
+  "social": {
+    "twitter": "@dotenvcloud",
+    "github": "dotenv",
+    "website": "https://dotenv.cloud"
+  },
+  "role": "Product Team",
+  "joined": "2025-01-01"
+}
