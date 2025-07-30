@@ -5,7 +5,7 @@ author: "DotEnv Team"
 date: "2025-01-30"
 category: "Security"
 tags: ["security", "best-practices", "vulnerabilities"]
-featured_image: "/images/2025/01/security-breach.jpg"
+featured_image: "/images/2025/security-breach.jpg"
 excerpt: "Environment variable exposure is one of the most common yet overlooked security vulnerabilities. Learn how these breaches happen and how to protect your applications."
 published: true
 featured: false

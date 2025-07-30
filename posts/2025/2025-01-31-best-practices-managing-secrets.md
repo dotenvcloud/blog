@@ -5,7 +5,7 @@ author: "DotEnv Team"
 date: "2025-01-31"
 category: "Best Practices"
 tags: ["production", "security", "devops", "secrets-management"]
-featured_image: "/images/2025/01/production-security.jpg"
+featured_image: "/images/2025/production-security.jpg"
 excerpt: "Learn battle-tested strategies for managing secrets in production environments. From rotation policies to access controls, we cover everything you need to secure your infrastructure."
 published: true
 featured: false

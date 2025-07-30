@@ -5,7 +5,7 @@ author: "DotEnv Team"
 date: "2025-02-02"
 category: "Security"
 tags: ["zero-trust", "security", "encryption", "compliance"]
-featured_image: "/images/2025/01/zero-trust-lock.jpg"
+featured_image: "/images/2025/zero-trust-lock.jpg"
 excerpt: "Zero-trust security isn't just a buzzword—it's a necessity for protecting environment variables. Learn how to implement a comprehensive zero-trust architecture for your secrets."
 published: true
 featured: false
