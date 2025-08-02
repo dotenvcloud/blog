@@ -5,7 +5,7 @@ author: "DotEnv Team"
 date: "2025-02-03"
 category: "Security"
 tags: ["security", "case-studies", "best-practices"]
-featured_image: "/images/2025/cost-analysis.jpg"
+featured_image: "../images/cost-analysis.jpg"
 excerpt: "Learn from real-world disasters: these five environment variable mistakes have cost companies millions in damages, fines, and lost business. Don't let your company be next."
 published: true
 featured: false

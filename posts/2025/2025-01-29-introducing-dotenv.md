@@ -5,7 +5,7 @@ author: "DotEnv Team"
 date: "2025-01-29"
 category: "Announcements"
 tags: ["launch", "product", "security", "devops"]
-featured_image: "/images/2025/dotenv-launch.jpg"
+featured_image: "../images/dotenv-launch.jpg"
 excerpt: "Today, we're excited to announce DotEnv - a revolutionary platform that transforms how teams manage environment variables and secrets across their entire infrastructure."
 published: true
 featured: true

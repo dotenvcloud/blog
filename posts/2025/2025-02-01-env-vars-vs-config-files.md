@@ -5,7 +5,7 @@ author: "DotEnv Team"
 date: "2025-02-01"
 category: "Architecture"
 tags: ["architecture", "best-practices", "configuration"]
-featured_image: "/images/2025/architecture-blueprint.jpg"
+featured_image: "../images/architecture-blueprint.jpg"
 excerpt: "Understanding when to use environment variables versus configuration files is crucial for building secure, maintainable applications. This guide breaks down the trade-offs and best practices."
 published: true
 featured: false
