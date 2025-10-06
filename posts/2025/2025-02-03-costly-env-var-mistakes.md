@@ -28,8 +28,8 @@ WORKDIR /app
 COPY . .
 
 # These lines cost millions
-ENV STRIPE_SECRET_KEY=sk_live_4eC39HqLyjWDarjtT1zdp7dc
-ENV DATABASE_URL=postgres://prod:xK9$mP2@db.company.com:5432/customers
+ENV STRIPE_SECRET_KEY=sk_live_4eC39HqLyjWDarEXAMPLE
+ENV DATABASE_URL=postgres://prod:xK9$mP2EXAMPLE@db.company.com:5432/customers
 
 RUN npm install
 CMD ["node", "server.js"]
