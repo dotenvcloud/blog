@@ -31,117 +31,103 @@ DotEnv reimagines environment variable management from the ground up. We've buil
 
 ### Key Features That Set Us Apart
 
-#### 1. **End-to-End Encryption**
-Every secret in DotEnv is encrypted using AES-256-GCM encryption, both in transit and at rest. Our unique architecture ensures that even we cannot access your secrets.
+#### 1. **Client-Side Encryption**
+Every secret in DotEnv is encrypted with AES-256-GCM, and the CLI does the encrypting and decrypting on your machine, so secrets travel and rest as ciphertext. Choose client-managed encryption and the key never leaves your hands: not even we can read your secrets.
 
 ```bash
-# Your secrets are encrypted before leaving your machine
-dotenv push --encrypt
+# Secrets are encrypted locally before they are uploaded
+dotenv push my-app/production/web .env
 ```
 
 #### 2. **Intelligent Access Control**
-Fine-grained permissions ensure that team members only access the secrets they need. Our role-based access control (RBAC) system provides:
+Fine-grained permissions ensure that team members only access the secrets they need. DotEnv provides:
 
-- Environment-specific access (development, staging, production)
-- Project-level isolation
-- Audit trails for every access and modification
-- Time-based access for temporary permissions
+- Organization roles and teams for your people
+- A clear hierarchy of project, target and environment (for example `my-app/production/web`)
+- API keys limited to exactly the permissions they need, with optional expiry dates
+- An activity log that records changes and secret access across your organization
 
 #### 3. **Seamless Integration**
-DotEnv works with your existing workflow. Our CLI tool, SDKs, and integrations make adoption painless:
+DotEnv works with your existing workflow. Pull secrets into a `.env` file, or export them in the format your tooling expects:
 
-```javascript
-// JavaScript SDK
-import { DotEnv } from '@dotenv/sdk';
+```bash
+# Write a .env file for local development
+dotenv pull my-app/production/web --output .env
 
-const env = new DotEnv({
-  project: 'my-app',
-  environment: 'production'
-});
-
-await env.load();
+# Or print shell exports, JSON, YAML or Dockerfile ENV lines
+dotenv export my-app/production/web --format shell
 ```
 
-#### 4. **Automatic Secret Rotation**
-Set up rotation policies that automatically update credentials without downtime:
+#### 4. **Version History and Key Rotation**
+Every push records a backup version, so you can see what changed and roll back:
 
-- Database passwords
-- API keys
-- OAuth tokens
-- Custom secrets
+- Browse and diff previous versions of your secrets
+- Restore any version without losing history
+- Rotate encryption keys and API keys when needed
 
-#### 5. **Real-Time Synchronization**
-Changes propagate instantly across your infrastructure. Update a secret once, and it's available everywhere - from local development to production servers.
+#### 5. **One Source of Truth**
+Update a secret once, and every developer machine, CI job and server gets the new value on its next pull - from local development to production servers.
 
 ## Built for Modern Development Teams
 
 ### For Developers
 - **Local Development**: Sync your environment with a single command
-- **Version Control**: Track changes and rollback when needed
-- **IDE Integration**: Extensions for VS Code, IntelliJ, and more
-- **Language Support**: SDKs for JavaScript, Python, Go, Ruby, and PHP
+- **Version Control**: Track changes and roll back when needed
+- **Hierarchical Inheritance**: Share defaults at the project level and override them per target and environment
+- **Language Support**: A Go SDK today, with JavaScript/TypeScript and PHP SDKs on the way
 
 ### For DevOps Engineers
-- **Infrastructure as Code**: Terraform and Kubernetes support
-- **CI/CD Integration**: GitHub Actions, GitLab CI, Jenkins plugins
-- **Monitoring**: Real-time alerts for suspicious access patterns
-- **Compliance**: SOC 2, GDPR, and HIPAA compliant
+- **CI/CD Integration**: Run the CLI in any pipeline, with step-by-step guides for GitHub Actions, GitLab CI, Azure DevOps, Docker, Kubernetes and AWS
+- **Multiple Output Formats**: `.env`, JSON, YAML, shell and Dockerfile
+- **Scoped API Keys**: Give each pipeline its own read-only key
 
 ### For Security Teams
-- **Audit Logs**: Complete visibility into secret access
-- **Threat Detection**: AI-powered anomaly detection
-- **Policy Enforcement**: Mandatory rotation and complexity requirements
-- **Zero-Trust Architecture**: Every request is verified
+- **Activity Log**: Visibility into who changed or accessed which secrets
+- **Two-Factor Authentication**: Protect every account with a second factor
+- **Key Rotation**: Rotate encryption keys and re-encrypt history after an exposure
+- **Least Privilege**: API keys can only perform the operations their permissions allow
 
 ## Getting Started is Simple
 
 1. **Install the CLI**
    ```bash
-   npm install -g @dotenv/cli
-   # or
-   brew install dotenv
+   brew tap dotenvcloud/tap
+   brew install dotenv-cli
+   ```
+   Binaries for macOS, Linux and Windows are also available on the [releases page](https://github.com/dotenvcloud/cli/releases).
+
+2. **Log In**
+   ```bash
+   dotenv login
    ```
 
-2. **Initialize Your Project**
+3. **Create Your Project**
+
+   In the DotEnv dashboard, create a project with a target and an environment - for example `my-app` → `production` → `web`.
+
+4. **Push Your Secrets**
    ```bash
-   dotenv init
+   dotenv push my-app/production/web .env
    ```
 
-3. **Push Your Secrets**
-   ```bash
-   dotenv push
-   ```
+5. **Share With Your Team**
 
-4. **Share With Your Team**
-   ```bash
-   dotenv team invite user@example.com
-   ```
+   Invite teammates from your organization's members page in the DotEnv dashboard, and organize them into teams.
 
 ## Pricing That Scales With You
 
-We believe security should be accessible to everyone:
-
-- **Free Tier**: Up to 3 projects and 5 team members
-- **Team**: $20/user/month for unlimited projects
-- **Enterprise**: Custom pricing with advanced features
-
-All plans include end-to-end encryption, automatic backups, and 24/7 support.
+We believe security should be accessible to everyone. Start free and upgrade as your team grows - see the [pricing page](https://dotenv.cloud/pricing) for current plans.
 
 ## What's Next?
 
-This launch is just the beginning. Our roadmap includes:
-
-- **Secret Scanning**: Automatically detect exposed secrets in your codebase
-- **Dynamic Secrets**: Generate temporary credentials on-demand
-- **Advanced Workflows**: Approval chains and secret policies
-- **Mobile Apps**: Manage secrets on the go
+This launch is just the beginning. Follow the [roadmap](https://dotenv.cloud/roadmap) to see what we're building next.
 
 ## Join the Revolution
 
 Environment variable management doesn't have to be a security nightmare. With DotEnv, you can focus on building great software while we handle the complexity of keeping your secrets safe.
 
-[Get Started Free](https://dotenv.cloud/signup) | [View Documentation](https://docs.dotenv.cloud) | [GitHub](https://github.com/dotenv)
+[Get Started Free](https://dotenv.cloud/register) | [View Documentation](https://dotenv.cloud/documentation) | [GitHub](https://github.com/dotenvcloud)
 
 ---
 
-*Have questions? Reach out to us at [hello@dotenv.cloud](mailto:hello@dotenv.cloud) or join our [community Slack](https://dotenv.cloud/slack).*
+*Have questions? [Get in touch](https://dotenv.cloud/contact).*

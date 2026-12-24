@@ -431,12 +431,12 @@ openssl enc -aes-256-cbc -d -in config.prod.json.enc -out config.prod.json
 |---------|---------------------|--------------|-----------------|
 | Secret Storage | ✅ Excellent | ❌ Poor | ✅ Excellent |
 | Complex Structures | ❌ Limited | ✅ Excellent | ✅ Excellent |
-| Version Control | ❌ No | ✅ Yes | ✅ Yes (schema) |
-| Type Safety | ❌ No | ✅ Yes | ✅ Yes |
+| Version Control | ❌ No | ✅ Yes | ✅ Built-in version history |
+| Type Safety | ❌ No | ✅ Yes | ⚠️ Validate in your app |
 | Runtime Override | ✅ Easy | ⚠️ Difficult | ✅ Easy |
 | Cloud Native | ✅ Native | ⚠️ Requires work | ✅ Native |
 | Team Sharing | ⚠️ Manual | ✅ Via Git | ✅ Automatic |
-| Audit Trail | ❌ No | ⚠️ Git only | ✅ Full |
+| Audit Trail | ❌ No | ⚠️ Git only | ✅ Activity log |
 
 ## Conclusion
 
@@ -448,8 +448,8 @@ The environment variables vs configuration files debate isn't about choosing one
 
 Modern tools like DotEnv bridge the gap, providing the security of environment variables with the structure and manageability of configuration files.
 
-[Try DotEnv for Unified Configuration Management](https://dotenv.cloud/signup) | [Read Our Configuration Best Practices Guide](https://docs.dotenv.cloud/guides/configuration)
+[Try DotEnv for Unified Configuration Management](https://dotenv.cloud/register) | [Read the Documentation](https://dotenv.cloud/documentation)
 
 ---
 
-*What's your configuration strategy? Share your approach in our [community forum](https://community.dotenv.cloud).*
+*What's your configuration strategy? [Tell us about it](https://dotenv.cloud/contact).*

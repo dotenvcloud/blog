@@ -435,52 +435,26 @@ CREATE INDEX idx_audit_anomalies ON secret_access_audit(risk_score) WHERE risk_s
 
 ## Implementing Zero-Trust with DotEnv
 
-DotEnv provides built-in zero-trust capabilities:
+DotEnv applies several of these principles out of the box:
 
-```javascript
-// Initialize DotEnv with zero-trust configuration
-const DotEnv = require('@dotenv/sdk');
+- **Verified identity on every request**: each API call is authenticated with an API key or a logged-in session, and API keys can only perform the operations their permissions allow
+- **Least privilege for automation**: create a read-only key for each pipeline (for example `secret:read`, `key:retrieve`, `project:read`, `target:read` and `environment:read`) in the DotEnv dashboard, and give it an expiry date
+- **Encryption on your machine**: the CLI encrypts and decrypts secrets locally with AES-256-GCM; with client-managed encryption, the key never leaves your hands
+- **Continuous visibility**: the activity log records changes and secret access across your organization
+- **Strong authentication**: two-factor authentication protects every account
 
-const dotenv = new DotEnv({
-    project: 'my-app',
-    
-    // Zero-trust configuration
-    zeroTrust: {
-        enabled: true,
-        
-        // Identity verification
-        authentication: {
-            method: 'mtls',  // Mutual TLS
-            certificatePath: '/path/to/client.crt',
-            keyPath: '/path/to/client.key',
-            caPath: '/path/to/ca.crt'
-        },
-        
-        // Continuous authorization
-        authorization: {
-            policyEndpoint: 'https://policy.company.com/evaluate',
-            cachePolicy: false,  // Always check
-            includeContext: true
-        },
-        
-        // Encryption settings
-        encryption: {
-            algorithm: 'AES-256-GCM',
-            keyRotationDays: 30,
-            enableFieldLevel: true
-        },
-        
-        // Monitoring
-        monitoring: {
-            logAllAccess: true,
-            anomalyDetection: true,
-            alertWebhook: 'https://security.company.com/alerts'
-        }
-    }
-});
+When you suspect a credential is exposed, the CLI lets you respond quickly:
 
-// Every secret access is now zero-trust verified
-const dbPassword = await dotenv.get('DATABASE_PASSWORD');
+```bash
+# Confirm which account and organization the CLI is using
+dotenv auth info
+
+# Find and rotate an API key that may be exposed
+dotenv apikeys list
+dotenv apikeys rotate <key-id>
+
+# Rotate a server-managed encryption key and re-encrypt backup versions
+dotenv key rotate my-app --history-policy=re_encrypt
 ```
 
 ## Zero-Trust Checklist
@@ -523,8 +497,8 @@ Zero-trust security for environment variables isn't just about adding more locks
 
 Remember: In zero-trust, paranoia isn't a bug—it's a feature.
 
-[Implement Zero-Trust Security with DotEnv](https://dotenv.cloud/signup) | [Download Our Zero-Trust Implementation Guide](https://dotenv.cloud/guides/zero-trust)
+[Implement Zero-Trust Security with DotEnv](https://dotenv.cloud/register) | [Read Our Security Overview](https://dotenv.cloud/security)
 
 ---
 
-*Join our upcoming webinar: "Zero-Trust Security in Practice" - [Register Here](https://dotenv.cloud/webinars/zero-trust)*
+*Have questions about zero-trust secret management? [Get in touch](https://dotenv.cloud/contact).*

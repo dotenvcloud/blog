@@ -191,7 +191,7 @@ const rotateSecrets = async () => {
 
 Never store secrets in plain text:
 
-- **DotEnv**: End-to-end encrypted secret management
+- **DotEnv**: Client-side encrypted secret management
 - **HashiCorp Vault**: Dynamic secret generation
 - **AWS Secrets Manager**: Integrated rotation
 - **Azure Key Vault**: Enterprise-grade security
@@ -216,10 +216,9 @@ roles:
 
 DotEnv addresses these vulnerabilities with:
 
-- **Automatic Secret Detection**: Scans your codebase for exposed secrets
-- **Secure Storage**: Military-grade encryption for all secrets
+- **Secure Storage**: AES-256-GCM encryption, applied by the CLI before secrets leave your machine
 - **Access Logging**: Know who accessed what and when
-- **Instant Rotation**: Rotate compromised secrets with one command
+- **Fast Recovery**: Push a replacement value once, restore earlier versions, and rotate API and encryption keys
 - **Team Synchronization**: Keep everyone on the same secure page
 
 ## Conclusion
@@ -228,8 +227,8 @@ Environment variable exposure is not a matter of if, but when. The question is: 
 
 Don't wait for a breach to take security seriously. Implement proper secret management today, before your environment variables become someone else's treasure.
 
-[Secure Your Secrets with DotEnv](https://dotenv.cloud/signup) | [Learn More About Security Best Practices](https://docs.dotenv.cloud/security)
+[Secure Your Secrets with DotEnv](https://dotenv.cloud/register) | [Learn More About Security Best Practices](https://dotenv.cloud/security)
 
 ---
 
-*Stay updated on security best practices by following [@dotenvcloud](https://twitter.com/dotenvcloud) or joining our [security-focused community](https://dotenv.cloud/community).*
+*Explore our [guides](https://dotenv.cloud/guides) for secure setups on GitHub Actions, GitLab CI, Docker, Kubernetes and more.*

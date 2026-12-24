@@ -153,11 +153,12 @@ async function getSecret(secretName) {
 Use specialized tools like DotEnv:
 
 ```bash
-# DotEnv CLI for production
-dotenv pull --environment=production --encrypted
+# Pull production secrets into a .env file
+dotenv pull my-app/production/web --output .env
 
-# Automatic injection into your application
-dotenv run --environment=production -- node server.js
+# Load them into the environment and start your application
+set -a; . ./.env; set +a
+node server.js
 ```
 
 ## Advanced Access Control Strategies
@@ -406,38 +407,31 @@ When a secret is compromised:
 ```bash
 #!/bin/bash
 # emergency-secret-rotation.sh
+set -euo pipefail
 
-SECRET_NAME=$1
-SEVERITY=$2  # critical, high, medium, low
+SECRET_PATH=$1   # e.g. my-app/production/web
+ENV_FILE=$2      # the full .env for that path, with the new value
 
 echo "🚨 EMERGENCY SECRET ROTATION INITIATED"
-echo "Secret: $SECRET_NAME | Severity: $SEVERITY"
+echo "Path: $SECRET_PATH"
 
-# Step 1: Immediate revocation
-dotenv revoke $SECRET_NAME --immediate
+# Step 1: Revoke the compromised credential at its provider
+# (database, payment gateway, cloud console) and issue a new one.
 
-# Step 2: Generate new secret
-NEW_SECRET=$(dotenv generate $SECRET_NAME)
+# Step 2: Record the current version history before changing anything
+dotenv secret versions "$SECRET_PATH"
 
-# Step 3: Update all systems
-if [ "$SEVERITY" == "critical" ]; then
-  # Critical: Update immediately, accept downtime
-  dotenv push $SECRET_NAME --force --notify-all
-else
-  # Non-critical: Rolling update
-  dotenv push $SECRET_NAME --rolling --health-check
-fi
+# Step 3: Push the file containing the new value
+dotenv push "$SECRET_PATH" "$ENV_FILE" --force
 
-# Step 4: Audit trail
-dotenv audit log --event="emergency_rotation" \
-  --secret=$SECRET_NAME \
-  --severity=$SEVERITY \
-  --user=$(whoami) \
-  --reason="$3"
+# Step 4: Redeploy so every system pulls the new value
+./deploy.sh
 
 # Step 5: Notify security team
-./notify-security-team.sh $SECRET_NAME $SEVERITY
+./notify-security-team.sh "$SECRET_PATH"
 ```
+
+If the exposed credential was a DotEnv API key, rotate it with `dotenv apikeys rotate <key-id>`, which invalidates the old token immediately. If a server-managed encryption key was exposed, rotate it with `dotenv key rotate my-app --history-policy=re_encrypt` so backup versions move onto the new key as well; client-managed keys are rotated from the DotEnv dashboard. Every change is recorded in your organization's activity log in the DotEnv dashboard.
 
 ## Production Checklist
 
@@ -460,8 +454,8 @@ Production secret management is not a one-time setup but an ongoing practice. By
 
 Remember: the best secret is one that rotates automatically, is accessed minimally, and is monitored constantly.
 
-[Implement Production-Ready Secret Management with DotEnv](https://dotenv.cloud/signup) | [Download Our Security Checklist](https://dotenv.cloud/resources/security-checklist)
+[Implement Production-Ready Secret Management with DotEnv](https://dotenv.cloud/register) | [Read Our Security Overview](https://dotenv.cloud/security)
 
 ---
 
-*Join our monthly webinar on production security practices. [Register here](https://dotenv.cloud/webinars).*
+*Have questions about running DotEnv in production? [Get in touch](https://dotenv.cloud/contact).*
