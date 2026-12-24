@@ -91,8 +91,7 @@ Update a secret once, and every developer machine, CI job and server gets the ne
 
 1. **Install the CLI**
    ```bash
-   brew tap dotenvcloud/tap
-   brew install dotenv-cli
+   brew install dotenvcloud/tap/dotenv-cli
    ```
    Binaries for macOS, Linux and Windows are also available on the [releases page](https://github.com/dotenvcloud/cli/releases).
 
