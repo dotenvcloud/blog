@@ -139,7 +139,8 @@ EOF
 chmod +x .git/hooks/pre-commit
 
 # 3. Automated scanning
-npm install -g @secretlint/secretlint
+npm install -g secretlint @secretlint/secretlint-rule-preset-recommend
+secretlint --init
 secretlint "**/*"
 ```
 
@@ -424,7 +425,7 @@ git log -p | grep -E "(password|secret|key|token).*="
 2. **Install Security Tools**
 ```bash
 # Secret scanning
-npm install -g gitleaks
+brew install gitleaks
 gitleaks detect --source . -v
 
 # Pre-commit hooks
@@ -434,8 +435,12 @@ pre-commit install
 
 3. **Rotate All Credentials**
 ```bash
-# Use DotEnv for automated rotation
-dotenv rotate --all --notify
+# Rotate each credential at its provider, then push the updated values
+dotenv push my-app/production/web .env
+
+# Rotate the DotEnv API keys your pipelines use
+dotenv apikeys list
+dotenv apikeys rotate <key-id>
 ```
 
 ### This Week:
@@ -460,8 +465,8 @@ These expensive mistakes share common themes: complacency, poor practices, and d
 
 Don't wait for a breach to take environment variable security seriously. The cost of prevention is negligible compared to the cost of a breach.
 
-[Secure Your Environment Variables with DotEnv](https://dotenv.cloud/signup) | [Free Security Assessment](https://dotenv.cloud/security-assessment)
+[Secure Your Environment Variables with DotEnv](https://dotenv.cloud/register) | [Read Our Security Overview](https://dotenv.cloud/security)
 
 ---
 
-*Download our free "Environment Variable Security Checklist" and audit your setup today: [Get the Checklist](https://dotenv.cloud/resources/security-checklist)*
+*Browse our [guides](https://dotenv.cloud/guides) for step-by-step setups that keep secrets out of your code and images.*
