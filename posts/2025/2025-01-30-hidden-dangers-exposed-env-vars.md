@@ -231,4 +231,4 @@ Don't wait for a breach to take security seriously. Implement proper secret mana
 
 ---
 
-*Stay updated on security best practices on the [DotEnv blog](https://dotenv.cloud/blog).*
+*Explore our [guides](https://dotenv.cloud/guides) for secure setups on GitHub Actions, GitLab CI, Docker, Kubernetes and more.*

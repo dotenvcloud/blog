@@ -101,12 +101,16 @@ Update a secret once, and every developer machine, CI job and server gets the ne
    dotenv login
    ```
 
-3. **Push Your Secrets**
+3. **Create Your Project**
+
+   In the DotEnv dashboard, create a project with a target and an environment - for example `my-app` → `production` → `web`.
+
+4. **Push Your Secrets**
    ```bash
    dotenv push my-app/production/web .env
    ```
 
-4. **Share With Your Team**
+5. **Share With Your Team**
 
    Invite teammates from your organization's members page in the DotEnv dashboard, and organize them into teams.
 

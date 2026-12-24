@@ -438,7 +438,7 @@ CREATE INDEX idx_audit_anomalies ON secret_access_audit(risk_score) WHERE risk_s
 DotEnv applies several of these principles out of the box:
 
 - **Verified identity on every request**: each API call is authenticated with an API key or a logged-in session, and API keys can only perform the operations their permissions allow
-- **Least privilege for automation**: create a read-only key for each pipeline (for example `secret:read`, `project:read`, `target:read` and `environment:read`) in the DotEnv dashboard, and give it an expiry date
+- **Least privilege for automation**: create a read-only key for each pipeline (for example `secret:read`, `key:retrieve`, `project:read`, `target:read` and `environment:read`) in the DotEnv dashboard, and give it an expiry date
 - **Encryption on your machine**: the CLI encrypts and decrypts secrets locally with AES-256-GCM; with client-managed encryption, the key never leaves your hands
 - **Continuous visibility**: the activity log records changes and secret access across your organization
 - **Strong authentication**: two-factor authentication protects every account

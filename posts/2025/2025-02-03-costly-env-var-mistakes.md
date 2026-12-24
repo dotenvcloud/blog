@@ -139,9 +139,9 @@ EOF
 chmod +x .git/hooks/pre-commit
 
 # 3. Automated scanning
-npm install -g secretlint @secretlint/secretlint-rule-preset-recommend
-secretlint --init
-secretlint "**/*"
+npm install --save-dev secretlint @secretlint/secretlint-rule-preset-recommend
+npx secretlint --init
+npx secretlint "**/*"
 ```
 
 ## Mistake #3: Using Default/Weak Environment Variable Values
